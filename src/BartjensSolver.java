@@ -33,4 +33,33 @@ public class BartjensSolver {
             System.out.println("File not found.");
         }
     }
+    public static void buildExpressions(String digits, int index, String current) {
+
+        if (index == digits.length()) {
+            solutions.add(current);
+            return;
+        }
+
+        char digit = digits.charAt(index);
+
+        buildExpressions(
+                digits,
+                index + 1,
+                current + digit);
+
+        buildExpressions(
+                digits,
+                index + 1,
+                current + "+" + digit);
+
+        buildExpressions(
+                digits,
+                index + 1,
+                current + "-" + digit);
+
+        buildExpressions(
+                digits,
+                index + 1,
+                current + "*" + digit);
+    }
 }
