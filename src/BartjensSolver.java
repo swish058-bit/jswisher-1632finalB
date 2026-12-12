@@ -1,8 +1,8 @@
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
-import java.util.Scanner;
 import java.util.Collections;
+import java.util.Scanner;
 
 public class BartjensSolver {
 
@@ -33,12 +33,11 @@ public class BartjensSolver {
 
                 solutions = new ArrayList<>();
 
-                buildExpressions(digits, 1,
-                        "" + digits.charAt(0));
+                buildExpressions(digits, 1, "" + digits.charAt(0));
                 Collections.sort(solutions);
 
                 System.out.println("Problem " + problemNumber);
-                Collections.sort(solutions);
+
                 if (solutions.size() == 0) {
 
                     System.out.println("  IMPOSSIBLE");
@@ -66,7 +65,8 @@ public class BartjensSolver {
                                         String current) {
 
         if (index == digits.length()) {
-            if (isValid(current)
+            if (!current.equals(digits)
+                    && isValid(current)
                     && evaluate(current) == 2000) {
                 solutions.add(current);
             }
@@ -98,9 +98,7 @@ public class BartjensSolver {
 
         for (String num : nums) {
 
-            if (num.length() > 1 &&
-                    num.startsWith("0")) {
-
+            if (num.length() > 1 && num.startsWith("0")) {
                 return false;
             }
         }
@@ -137,8 +135,7 @@ public class BartjensSolver {
 
             if (ops.get(i) == '*') {
 
-                long product =
-                        values.get(i) * values.get(i + 1);
+                long product = values.get(i) * values.get(i + 1);
 
                 values.set(i, product);
                 values.remove(i + 1);
