@@ -2,6 +2,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.Collections;
 
 public class BartjensSolver {
 
@@ -36,7 +37,7 @@ public class BartjensSolver {
                         "" + digits.charAt(0));
 
                 System.out.println("Problem " + problemNumber);
-
+                Collections.sort(solutions);
                 if (solutions.size() == 0) {
 
                     System.out.println("  IMPOSSIBLE");
@@ -64,13 +65,10 @@ public class BartjensSolver {
                                         String current) {
 
         if (index == digits.length()) {
-
             if (isValid(current)
                     && evaluate(current) == 2000) {
-
                 solutions.add(current);
             }
-
             return;
         }
 
