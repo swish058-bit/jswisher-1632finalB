@@ -35,6 +35,7 @@ public class BartjensSolver {
 
                 buildExpressions(digits, 1,
                         "" + digits.charAt(0));
+                Collections.sort(solutions);
 
                 System.out.println("Problem " + problemNumber);
                 Collections.sort(solutions);
